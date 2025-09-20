@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    <div class="container mt-4">
+        <h3>Service Request Details</h3>
+        <div class="row mb-3">
+            <div class="col-4"><strong>Service Name</strong></div>
+            <div class="col-8">{{ req.service.name }}</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-4"><strong>Book Date</strong></div>
+            <div class="col-8">{{ req.bookdate }}</div>
+        </div>
+        {% if req.rating %}
+        <div class="row mb-3">
+            <div class="col-4"><strong>Rating</strong></div>
+            <div class="col-8">{{ req.rating }}</div>
+        </div>
+        {% endif %}
+        {% if req.review %}
+        <div class="row mb-3">
+            <div class="col-4"><strong>Review</strong></div>
+            <div class="col-8">{{ req.review }}</div>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+    <div class="container mt-5">
+        
+        <div class="bg-success text-white text-center p-3 rounded mb-4">
+            <h1 class="display-5">Services</h1>
+        </div>
+
+        <div class="text-end mb-3">
+            <a href="{{ url_for('add_group') }}" class="btn btn-primary">Add Service Group</a>
+        </div>
+
+        {% for group in groups %}
+        <div class="card mb-4 shadow">
+            <div class="card-header bg-secondary text-white">
+                <h3 class="card-title">{{ group.name }}</h3>
+                <div class="text-end">
+                    <a href="{{ url_for('delete_group', id=group.id) }}" class="btn btn-danger btn-sm">Delete Group</a>
+                    <a href="{{ url_for('add_serv', id=group.id) }}" class="btn btn-success btn-sm">Add Service</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for service in group.services %}
+                    {% if service.gid == group.id %}
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card">
+                            <img src="" alt="Service Image" class="card-img-top">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ service.name }}</h5>
+                                <p class="card-text">{{ service.about }}</p>
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="{{ url_for('edit_serv', id=service.id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+                                    <a href="{{ url_for('del_serv', id=service.id) }}" class="btn btn-outline-danger btn-sm">Delete</a>
+                                    <a href="{{ url_for('show', id=service.id) }}" class="btn btn-outline-info btn-sm">Show</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="mt-5">
+            <h2 class="text-center">Professionals</h2>
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for professional in professionals %}
+                    <tr>
+                        <th scope="row">{{ professional.id }}</th>
+                        <td>{{ professional.username }}</td>
+                        <td>{{ professional.name }}</td>
+                        <td>{{ professional.speciality }}</td>
+                        <td>{{ "Approved" if professional.status else "Not Approved" }}</td>
+                        <td>
+                            {% if professional.status %}
+                            <a href="{{ url_for('unapprove', id=professional.id) }}" class="btn btn-warning btn-sm">Unapprove</a>
+                            {% else %}
+                            <a href="{{ url_for('approve', id=professional.id) }}" class="btn btn-success btn-sm">Approve</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-5">
+            <h2 class="text-center">Users</h2>
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <th scope="row">{{ user.id }}</th>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ "Banned" if user.ban else "Active" }}</td>
+                        <td>
+                            {% if user.ban %}
+                            <a href="{{ url_for('unban', id=user.id) }}" class="btn btn-success btn-sm">Unban</a>
+                            {% else %}
+                            <a href="{{ url_for('ban', id=user.id) }}" class="btn btn-danger btn-sm">Ban</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

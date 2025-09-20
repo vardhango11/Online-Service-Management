@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    User Search Page
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_user.html' with context %}
+    
+    <div class="container mt-5">
+        <form action="" method="post">
+            <div class="mb-3">
+                <label for="searchOptions" class="form-label">Search Options</label>
+                <select class="form-select" id="searchOptions" name="search" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="1">Service Groups</option>
+                    <option value="2">Service Description</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="searchText" class="form-label">Search</label>
+                <input type="text" class="form-control" id="searchText" name="text" placeholder="Enter search term" required >
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="SEARCH" class="btn btn-primary">
+            </div>
+        </form>
+    </div>
+{% endblock %}

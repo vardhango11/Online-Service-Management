@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    
+    <div class="container mt-5">
+        <strong>Pending Requests</strong>
+        <div class="row mb-4">
+            {% for request in requests %}
+                {% if request.status == -1 %}
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="" alt="" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ request.service.name }}</h5>
+                            <p class="card-text">{{ request.service.about }}</p>
+                            <p class="card-text">{{ request.bookdate }}</p>
+                            <a href="{{ url_for('accept', rid=request.id) }}" class="btn btn-outline-success btn-sm">Accept</a>
+                            <a href="{{ url_for('show_req', id=request.id) }}" class="btn btn-outline-primary btn-sm">Show More</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <strong>Ongoing Requests</strong>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Service</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in allreq %}
+                    {% if req.status == 0 %}
+                    <tr>
+                        <th scope="row">{{ req.id }}</th>
+                        <td>{{ req.service.name }}</td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container mt-5">
+        <strong>Completed Requests</strong>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in allreq %}
+                    {% if req.status == 1 %}
+                    <tr>
+                        <th scope="row">{{ req.id }}</th>
+                        <td>{{ req.service.name }}</td>
+                        <td>{{ req.rating }}</td>
+                        <td><a href="{{ url_for('show_review', id=req.id) }}" class="btn btn-outline-info btn-sm">Show More</a></td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

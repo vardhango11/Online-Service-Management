@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block content %}
+{% include 'navigation_pro.html' with context %}
+
+<div class="container mt-5">
+    <div class="row mb-3">
+        <div class="col-4">
+            <strong>Name:</strong>
+        </div>
+        <div class="col-8">
+            {{ pro.name }}
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-4">
+            <strong>Username:</strong>
+        </div>
+        <div class="col-8">
+            {{ pro.username }}
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-4">
+            <strong>Experience:</strong>
+        </div>
+        <div class="col-8">
+            {{ pro.experience }}
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-4">
+            <strong>Speciality</strong>
+        </div>
+        <div class="col-8">
+            {{ pro.speciality }}
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-4">
+            <strong>Resume</strong>
+        </div>
+        <div class="col-8">
+            <a href="{{ url_for('static',filename=pro.file) }}" class="btn btn-link">Download Resume</a>
+        </div>
+    </div>
+
+    <div class="d-flex">
+        <a href="{{ url_for('pro_edit_profile') }}" class="btn btn-warning btn-sm mr-2">Edit</a>
+        <a href="{{ url_for('pro_change_pass') }}" class="btn btn-secondary btn-sm">Change Password</a>
+    </div>
+</div>
+{% endblock %}

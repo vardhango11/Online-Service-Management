@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    <div class="container">
+        <form action="" class="form" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="">Name</label>
+                <input type="text" class="form-control" name="name" placeholder="Name" value="{{pro.name}}">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">Resume</label>
+                <input type="file" class="form-control" name="file" placeholder="Upload Resume" accept=".pdf">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">Experience (Years)</label>
+                <input type="number" class="form-control" name="exp" value="{{pro.experience}}" placeholder="Experience in Years" min="0">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="EDIT" class="btn btn-primary">
+            </div>
+        </form>
+    </div>
+{% endblock %}

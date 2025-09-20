@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    <div class="container mt-5">
+        <form action="" method="post">
+            <div class="container mb-3">
+                <select class="form-select" aria-label="Search Options" name="search">
+                    <option selected>Search Options</option>
+                    <option value="1">User Pincode</option>
+                    <option value="2">Request Booking Date</option>
+                    <option value="3">Username</option>
+                </select>
+                <label for="searchInput" class="form-label">Search</label>
+                <input type="text" class="form-control" value="{{text}}" id="searchInput" placeholder="search" name="text" title="If searching based on date, provide the date in (dd-mm-yyyy) format">
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="SEARCH" class="btn btn-primary">
+            </div>
+        </form>
+    </div>
+
+    {% if cat == 1 %}
+    <div class="container mt-4">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Pincode</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <th scope="row">{{ user.pincode }}</th>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    {% if cat == 2 %}
+    <div class="container mt-4">
+        <div class="row">
+            {% for request in requests %}
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <img src="" alt="Image" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ request.service.name }}</h5>
+                        <p class="card-text">{{ request.service.about }}</p>
+                        <p class="card-text">{{ request.bookdate }}</p>
+                        <a href="{{ url_for('accept', rid=request.id) }}" class="btn btn-outline-success btn-sm">Accept</a>
+                        <a href="{{ url_for('show_req', id=request.id) }}" class="btn btn-outline-primary btn-sm">Show More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if cat == 3 %}
+    <div class="container mt-4">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Pincode</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <th scope="row">{{ user.pincode }}</th>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+{% endblock %}

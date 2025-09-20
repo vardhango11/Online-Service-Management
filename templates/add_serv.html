@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4>Add Item</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="" class="form" method="post">
+                            <div class="form-group mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="price" class="form-label">Price</label>
+                                <input type="number" class="form-control" id="price" name="price" placeholder="Enter Price" required min="0">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="about" class="form-label">About</label>
+                                <input type="text" class="form-control" id="about" name="about" placeholder="Enter About">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="group" class="form-label">Group</label>
+                                <select class="form-select" id="group" name="gid">
+                                    <option selected value="{{ cat.id }}">{{ cat.name }}</option>
+                                    {% for group in groups %}
+                                        <option value="{{ group.id }}">{{ group.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="d-grid">
+                                <input type="submit" value="ADD" class="btn btn-primary">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

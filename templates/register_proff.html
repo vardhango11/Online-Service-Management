@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block content %}
+    <h1>Register Page</h1>
+    <div class="container">
+        <form action="/register_proff" class="form" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="exp" class="form-label">Years Of Experience</label>
+                <input type="number" class="form-control" id="exp" name="exp" required min ="0">
+            </div>
+
+            <div class="mb-3">
+                <label for="speciality" class="form-label">Speciality</label>
+                <select class="form-select" name="gid" id="speciality" required>
+                    <option selected>Choose your speciality</option>
+                    {% for group in groups %}
+                    <option value="{{group.id}}">{{group.name}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="pwd" class="form-label">Password</label>
+                <input type="password" class="form-control" id="pwd" name="pwd" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="cpwd" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="cpwd" name="cpwd" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="file" class="form-label">Upload Resume (PDF only)</label>
+                <input type="file" class="form-control" id="file" name="file" accept=".pdf" required>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

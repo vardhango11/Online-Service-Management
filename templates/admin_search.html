@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+
+    <div class="container my-5">
+        <form action="" method="post" class="p-4 border rounded bg-light shadow-sm">
+            <h2 class="text-center mb-4">Search Dashboard</h2>
+            <div class="mb-3">
+                <label for="searchOptions" class="form-label">Search Options</label>
+                <select class="form-select" id="searchOptions" name="search">
+                    <option selected>Search Options</option>
+                    <option value="1">Service Groups</option>
+                    <option value="2">Service Description</option>
+                    <option value="3">Customers</option>
+                    <option value="4">Professional</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="searchInput" class="form-label">Search</label>
+                <input type="text" class="form-control" id="searchInput" placeholder="Enter search term" name="text">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">SEARCH</button>
+        </form>
+    </div>
+{% endblock %}

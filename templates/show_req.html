@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    <div class="container mt-4">
+        <h3>Service Request Details</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th scope="row">Service Name</th>
+                <td>{{ req.service.name }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Book Date</th>
+                <td>{{ req.bookdate }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Price</th>
+                <td>{{ req.service.price }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Customer</th>
+                <td>{{ user.username }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Customer Pin</th>
+                <td>{{ user.pincode }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Customer Address</th>
+                <td>{{ user.addr }}</td>
+            </tr>
+        </table>
+    </div>
+{% endblock %}

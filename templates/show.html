@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+   {{ service.name }}
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+    <h1 class="display-1 text-center">Service</h1>
+    <div class="container">
+        <div class="container">
+            <div class="row mb-3">
+                <div class="col-4">
+                    <p class="fw-bold">Name</p>
+                </div>
+                <div class="col-8">
+                    <p>{{ service.name }}</p>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-4">
+                    <p class="fw-bold">Price</p>
+                </div>
+                <div class="col-8">
+                    <p>{{ service.price }}</p>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-4">
+                    <p class="fw-bold">About</p>
+                </div>
+                <div class="col-8">
+                    <p>{{ service.about }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

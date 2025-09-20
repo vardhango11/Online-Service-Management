@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_user.html' with context %}
+
+    <div class="container mt-4">
+        <form action="" method="post">
+            <div class="mb-3">
+                <label for="search" class="form-label">Search Options</label>
+                <select class="form-select" aria-label="Default select example" name="search" id="search">
+                    <option selected>Search by</option>
+                    <option value="1">Service Groups</option>
+                    <option value="2">Service Description</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="text" class="form-label">Search</label>
+                <input type="text" class="form-control" id="text" placeholder="Search" name="text">
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">SEARCH</button>
+            </div>
+        </form>
+    </div>
+
+    {% if cat == 1 %}
+        {% for group in groups %}
+            <div class="mt-4">
+                <h3>{{ group.name }}</h3>
+                <div class="row">
+                    {% for service in group.services %}
+                        <div class="col-lg-4 mb-4">
+                            <div class="card">
+                                <img src="" alt="Service image" class="card-img-top">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ service.name }}</h5>
+                                    <p class="card-text">{{ service.about }}</p>
+                                    <a href="{{ url_for('book', sid=service.id) }}" class="btn btn-outline-success btn-sm">Book Now</a>
+                                    <a href="{{ url_for('show', id=service.id) }}" class="btn btn-outline-primary btn-sm">Show</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if cat == 2 %}
+        <div class="row mt-4">
+            {% for service in services %}
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="" alt="Service image" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ service.name }}</h5>
+                            <p class="card-text">{{ service.about }}</p>
+                            <a href="{{ url_for('book', sid=service.id) }}" class="btn btn-outline-success btn-sm">Book Now</a>
+                            <a href="{{ url_for('show', id=service.id) }}" class="btn btn-outline-primary btn-sm">Show</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}

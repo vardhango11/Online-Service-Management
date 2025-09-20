@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+
+    <div class="container my-5">
+        <!-- Title Section -->
+        <div class="row text-center mb-4">
+            <div class="col">
+                <h2 class="display-6 fw-bold">Summary Graphs</h2>
+                <p class="text-muted">Visual representation of your data.</p>
+            </div>
+        </div>
+
+        <!-- First Graph -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Summary Graph 1</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="{{ url_for('static', filename='images/summary.png') }}" 
+                             alt="Summary Graph 1" 
+                             class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Graph -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">Summary Graph 2</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="{{ url_for('static', filename='images/summary1.png') }}" 
+                             alt="Summary Graph 2" 
+                             class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

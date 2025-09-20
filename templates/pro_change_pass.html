@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    <div class="container">
+        <form action="" class="form" method="post">
+            <div class="form-group">
+                <label for="">Current Password</label>
+                <input type="password" class="form-control" name="pass" placeholder="Current Password" required>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">New Password</label>
+                <input type="password" class="form-control" name="npass" placeholder="New Password" required>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">Confirm New Password</label>
+                <input type="password" class="form-control" name="cpass" placeholder="Confirm New Password" required>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="EDIT" class="btn btn-primary">
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'navigation.html' with context %}
+    <div class="dropdown my-4">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Dropdown button
+        </button>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            {% for service in services %}
+                <a class="dropdown-item" href="{{ url_for('del_serv', id=service.id) }}">{{ service.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_pro.html' with context %}
+    
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <img src="{{ url_for('static', filename='images/summary.png') }}" alt="Summary Graph 1" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <img src="{{ url_for('static', filename='images/summary1.png') }}" alt="Summary Graph 2" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+{% endblock %}

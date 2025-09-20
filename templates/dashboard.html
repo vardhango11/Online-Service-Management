@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    {% include 'navigation_user.html' with context %}
+    
+    <div class="container mt-5">
+        {% for group in groups %}
+        <div class="row mb-4">
+            <h3 class="display-4">{{ group.name }}</h3>
+            <div class="row">
+                {% for service in group.services %}
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow-sm">
+                        <img src="" alt="" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ service.name }}</h5>
+                            <p class="card-text">{{ service.about }}</p>
+                            <a href="{{ url_for('book',sid = service.id) }}" class="btn btn-outline-success btn-sm">Book Now</a>
+                            <a href="{{ url_for('show',id = service.id) }}" class="btn btn-outline-primary btn-sm">Show</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="container my-4">
+        <h4 class="mb-3">Your Service Requests</h4>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Accepted By</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in user.requests %}
+                    {% if req.status != 1 %}
+                    <tr>
+                        <th scope="row">{{ req.id }}</th>
+                        <td>{{ req.service.name }}</td>
+                        {% if req.status == -1 %}
+                        <td>Pending</td>
+                        <td> -- </td>
+                        <td><a href="{{ url_for('cancel',id = req.id)}}" class="btn btn-danger btn-sm">CANCEL</a></td>
+                        {% else %}
+                        <td>Accepted</td>
+                        <td>{{ req.pro.username }}</td>
+                        <td><a href="{{ url_for('complete',id = req.id)}}" class="btn btn-info btn-sm">Close?</a></td>
+                        {% endif %}
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h4 class="mb-3">Completed Service Requests</h4>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Completed By</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in user.requests %}
+                    {% if req.status == 1 %}
+                    <tr>
+                        <th scope="row">{{ req.id }}</th>
+                        <td>{{ req.service.name }}</td>
+                        <td>Completed</td>
+                        <td>{{ req.pro.username }}</td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

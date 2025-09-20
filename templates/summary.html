@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% include 'navigation_user.html' with context %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 col-sm-12">
+                <!-- Image container with some Bootstrap styling -->
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="card-title mb-4">Service Summary</h3>
+                        <img src="{{ url_for('static', filename='images/summary.png') }}" alt="Summary Graph" class="img-fluid rounded mx-auto d-block" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

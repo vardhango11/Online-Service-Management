@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-4">
+                <strong>Service Request ID:</strong>
+            </div>
+            <div class="col-8">
+                {{ req.id }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-4">
+                <strong>Service:</strong>
+            </div>
+            <div class="col-8">
+                {{ req.service.name }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-4">
+                <strong>Booked Date:</strong>
+            </div>
+            <div class="col-8">
+                {{ req.bookdate }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-4">
+                <strong>Rating:</strong>
+            </div>
+            <div class="col-8">
+                <form action="" method="post">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="rating" id="inlineRadio1" value="1" required>
+                        <label class="form-check-label" for="inlineRadio1">1</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="rating" id="inlineRadio2" value="2">
+                        <label class="form-check-label" for="inlineRadio2">2</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="rating" id="inlineRadio3" value="3">
+                        <label class="form-check-label" for="inlineRadio3">3</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="rating" id="inlineRadio4" value="4">
+                        <label class="form-check-label" for="inlineRadio4">4</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="rating" id="inlineRadio5" value="5">
+                        <label class="form-check-label" for="inlineRadio5">5</label>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label for="review" class="form-label">Review</label>
+                        <textarea class="form-control" id="review" name="review" rows="5" maxlength="100" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Submit" class="btn btn-primary">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
